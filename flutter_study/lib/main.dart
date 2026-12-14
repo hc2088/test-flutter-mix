@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 
 import 'widget/test_inherited_widget_updatechild.dart' as test1;
 import 'widget/test_provider.dart' as test2;
+import 'widget/provider_refresh_demo.dart' as test2_provider;
+import 'widget/theme_refresh_demo.dart' as test_inheritedwidget;
 import 'widget/test_widget.dart' as test3;
 import 'widget/test_value_notifier.dart' as test4;
 import 'widget/test_value_notifier_2.dart' as test5;
@@ -29,7 +31,6 @@ import 'list/test_list_valuekey_1.dart' as test22;
 import 'list/test_list_valuekey_statefullbuilder.dart' as test23;
 import 'list/test_globalkey.dart' as test24;
 import 'widget/test_dispose.dart' as test25;
-import 'widget/test_inherited_widget_updatechild.dart' as test25_1;
 import 'ui/test_mediaquery.dart' as test26;
 import 'ui/test_mediaquery_check.dart' as test27;
 
@@ -103,8 +104,10 @@ import 'custom_scrollView/test_nested_scroll_view.dart' as test51;
 // void main() => test23.main();
 // void main() => test24.main();
 // void main() => test25.main();
-void main() => test25_1.main();
+// void main() => test25_1.main();
 // void main() => test26.main();
+void main() => test2_provider.main();
+// void main() => test_inheritedwidget.main();
 // void main() => test27.main();
 // void main() => test28.main();
 // void main() => test29.main();

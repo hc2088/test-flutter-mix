@@ -4,7 +4,7 @@ import Flutter
  
 
 @main
-@objc class AppDelegate: FlutterAppDelegate {
+@objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
     var textureRegistry: FlutterTextureRegistry?
     var texture: SimpleColorTexture?   // 用自定义类，FlutterPixelBufferTexture 不存在
     var textureId: Int64 = -1
@@ -18,22 +18,13 @@ import Flutter
     var channel3: FlutterMethodChannel?
     
     
-    override func application(
-        _ application: UIApplication,
-        didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
-    ) -> Bool {
-        
-        
-        GeneratedPluginRegistrant.register(with: self)
-        
-        
-        
-        let controller = window?.rootViewController as! FlutterViewController
-        if let registrar = controller.registrar(forPlugin: "test") {
-            textureRegistry = registrar.textures()
-        }
-        
-        let channel = FlutterMethodChannel(name: "test.bigdata.channel", binaryMessenger: controller.binaryMessenger)
+    func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
+        GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+        guard let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "FlutterStudyChannels") else { return }
+        let messenger = registrar.messenger()
+        textureRegistry = registrar.textures()
+
+        let channel = FlutterMethodChannel(name: "test.bigdata.channel", binaryMessenger: messenger)
         channel.setMethodCallHandler { [weak self] call, result in
             guard let self = self else { return }
             switch call.method {
@@ -67,11 +58,8 @@ import Flutter
         }
         
         
-        let controller2 : FlutterViewController = window?.rootViewController as! FlutterViewController
-        let channel2 = FlutterMethodChannel(name: "native.asset.channel", binaryMessenger: controller2.binaryMessenger)
-        
-        textureRegistry = controller2.registrar(forPlugin: "native.asset.channel")?.textures()
-        
+        let channel2 = FlutterMethodChannel(name: "native.asset.channel", binaryMessenger: messenger)
+
         channel2.setMethodCallHandler { [weak self] (call, result) in
             guard let self = self else { return }
             switch call.method {
@@ -88,7 +76,7 @@ import Flutter
         
         
         
-        let eventChannel = FlutterEventChannel(name: "com.example/native_event_channel", binaryMessenger: controller.binaryMessenger)
+        let eventChannel = FlutterEventChannel(name: "com.example/native_event_channel", binaryMessenger: messenger)
         let handler = NativeEventHandler()
         eventChannel.setStreamHandler(handler)
         
@@ -96,8 +84,9 @@ import Flutter
         
         
         let channel3 = FlutterMethodChannel(name: "com.example/native_channel",
-                                            binaryMessenger: controller.binaryMessenger)
+                                            binaryMessenger: messenger)
         
+        self.channel3 = channel3
         channel3.setMethodCallHandler { (call: FlutterMethodCall, result: FlutterResult) in
             
           
@@ -131,7 +120,6 @@ import Flutter
 
 
         
-        return super.application(application, didFinishLaunchingWithOptions: launchOptions)
     }
     
     

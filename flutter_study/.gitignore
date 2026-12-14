@@ -43,3 +43,10 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# FVM Version Cache
+.fvm/
+# Share the Runner scheme used by Flutter and Xcode.
+!ios/Runner.xcodeproj/xcshareddata/
+ios/Runner.xcodeproj/xcshareddata/*
+!ios/Runner.xcodeproj/xcshareddata/xcschemes/
